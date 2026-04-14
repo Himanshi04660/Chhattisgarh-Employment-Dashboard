@@ -8,12 +8,12 @@ import os
 import sys
 from datetime import datetime
 
-# Path fix 
+# ── Path fix 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-# Page config 
+# ── Page config ───────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="CG Employment Dashboard",
     page_icon="📊",
@@ -22,7 +22,7 @@ st.set_page_config(
     menu_items={"About": "Chhattisgarh Employment Opportunity Dashboard v1.0"},
 )
 
-# Global CSS 
+# ── Global CSS ────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -142,7 +142,7 @@ hr { border-color:#1E293B !important; margin:.8rem 0 !important; }
 </style>
 """, unsafe_allow_html=True)
 
-# Navigation sections 
+# ── Navigation sections ───────────────────────────────────────────────────────
 SECTIONS = [
     ("🏠", "Home",    "section1"),
     ("🏢", "Company-wise Openings",   "section3"),
@@ -155,7 +155,7 @@ if "active_section" not in st.session_state:
     st.session_state.active_section = "upload"   # start on upload page first
 
 
-# Sidebar 
+# ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
     # Brand
     st.markdown("""
@@ -210,7 +210,7 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
 
-# Section renderer 
+# ── Section renderer ──────────────────────────────────────────────────────────
 section = st.session_state.active_section
 
 
